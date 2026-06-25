@@ -24,5 +24,3 @@ dependencyResolutionManagement {
 
 rootProject.name = "calculator"
 include(":app")
-include(":gilbert_calculator")
-include(":mubarak_calculator")

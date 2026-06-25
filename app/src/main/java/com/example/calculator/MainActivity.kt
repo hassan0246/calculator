@@ -175,10 +175,10 @@ fun CalculatorApp() {
 
                 LazyVerticalGrid(
                     columns = GridCells.Fixed(4),
-                    verticalArrangement = Arrangement.spacedBy(14.dp),
-                    horizontalArrangement = Arrangement.spacedBy(14.dp),
-                    userScrollEnabled = true,
-                    modifier = Modifier.height(480.dp) 
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    userScrollEnabled = false,
+                    modifier = Modifier.fillMaxHeight()
                 ) {
                     items(keys) { key ->
                         ThreeDButton(key) {
