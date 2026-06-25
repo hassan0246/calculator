@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_background">#E1F5FE</color>
+    <string name="app_name">Calculator</string>
+    <style name="Theme.Calculator" parent="Theme.Material3.DayNight.NoActionBar">
+    </style>
+</resources>
