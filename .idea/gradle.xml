@@ -10,6 +10,8 @@
           <set>
             <option value="$PROJECT_DIR$" />
             <option value="$PROJECT_DIR$/app" />
+            <option value="$PROJECT_DIR$/gilbert_calculator" />
+            <option value="$PROJECT_DIR$/mubarak_calculator" />
           </set>
         </option>
       </GradleProjectSettings>
