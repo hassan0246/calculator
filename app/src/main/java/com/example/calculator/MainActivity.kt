@@ -86,8 +86,8 @@ fun CalculatorApp() {
         Surface(
             modifier = Modifier
                 .fillMaxWidth()
-                .weight(1f)
-                .padding(20.dp)
+                .weight(1.2f) // Increased weight by 20% (from 1f to 1.2f)
+                .padding(16.dp)
                 .shadow(15.dp, RoundedCornerShape(28.dp), ambientColor = Color.Blue, spotColor = Color.Blue),
             color = Color.White.copy(alpha = 0.85f),
             shape = RoundedCornerShape(28.dp)
@@ -141,14 +141,15 @@ fun CalculatorApp() {
         Surface(
             modifier = Modifier
                 .fillMaxWidth()
+                .weight(2f) // Give keypad a weight to prevent it from overlapping display
                 .clip(RoundedCornerShape(topStart = 42.dp, topEnd = 42.dp)),
             color = Color(0xFFF1F3F4),
             tonalElevation = 10.dp
         ) {
-            Column(modifier = Modifier.padding(20.dp)) {
+            Column(modifier = Modifier.padding(12.dp)) {
                 // Feature Select Bar
                 Row(
-                    modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp),
+                    modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
                     horizontalArrangement = Arrangement.SpaceEvenly
                 ) {
                     FeatureToggle("DEG", active = isDeg) { isDeg = !isDeg }
@@ -173,26 +174,33 @@ fun CalculatorApp() {
                     "00", "0", ".", "="
                 )
 
-                LazyVerticalGrid(
-                    columns = GridCells.Fixed(4),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    userScrollEnabled = false,
-                    modifier = Modifier.fillMaxHeight()
+                Column(
+                    modifier = Modifier.fillMaxSize(),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
-                    items(keys) { key ->
-                        ThreeDButton(key) {
-                            val result = handleKeyPress(key, displayText, expression, isDeg, isShift, memory)
-                            displayText = result.first
-                            expression = result.second
-                            memory = result.third
-                            
-                            if (key == "=") {
-                                history.add("${result.second} ${result.first}")
-                            }
+                    keys.chunked(4).forEach { rowKeys ->
+                        Row(
+                            modifier = Modifier.fillMaxWidth().weight(1f),
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            rowKeys.forEach { key ->
+                                ThreeDButton(
+                                    text = key,
+                                    modifier = Modifier.weight(1f).fillMaxHeight()
+                                ) {
+                                    val result = handleKeyPress(key, displayText, expression, isDeg, isShift, memory)
+                                    displayText = result.first
+                                    expression = result.second
+                                    memory = result.third
+                                    
+                                    if (key == "=") {
+                                        history.add("${result.second} ${result.first}")
+                                    }
 
-                            if (isShift && key in listOf("sin", "cos", "tan", "asin", "acos", "atan", "10ˣ", "eˣ")) {
-                                isShift = false
+                                    if (isShift && key in listOf("sin", "cos", "tan", "asin", "acos", "atan", "10ˣ", "eˣ")) {
+                                        isShift = false
+                                    }
+                                }
                             }
                         }
                     }
@@ -220,7 +228,7 @@ fun FeatureToggle(text: String, active: Boolean, onClick: () -> Unit) {
 }
 
 @Composable
-fun ThreeDButton(text: String, onClick: () -> Unit) {
+fun ThreeDButton(text: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
     val interactionSource = remember { MutableInteractionSource() }
     val isPressed by interactionSource.collectIsPressedAsState()
     val scale by animateFloatAsState(if (isPressed) 0.90f else 1f)
@@ -245,11 +253,10 @@ fun ThreeDButton(text: String, onClick: () -> Unit) {
     }
 
     Box(
-        modifier = Modifier
-            .aspectRatio(1.1f)
+        modifier = modifier
             .scale(scale)
             .shadow(
-                elevation = if (isPressed) 1.dp else 8.dp,
+                elevation = if (isPressed) 1.dp else 6.dp,
                 shape = RoundedCornerShape(20.dp),
                 clip = false
             )
@@ -261,7 +268,7 @@ fun ThreeDButton(text: String, onClick: () -> Unit) {
         Text(
             text = text,
             color = textColor,
-            fontSize = if (isScientific) 14.sp else 24.sp,
+            fontSize = if (isScientific) 12.sp else 20.sp,
             fontWeight = FontWeight.Bold
         )
     }
